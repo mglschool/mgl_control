@@ -22,7 +22,7 @@
         "manageSettings": true
       },
       "createdAt": "2026-11-07T20:55:48.951Z",
-      "lastLogin": "2026-11-11T22:57:30.688Z"
+      "lastLogin": "2026-12-16T07:11:20.332Z"
     },
     {
       "id": "usr-1794392554120",
@@ -195,6 +195,36 @@
   "homeworks": [],
   "discipline": [],
   "auditLogs": [
+    {
+      "id": "log-1797405080332-798",
+      "timestamp": "2026-12-16T07:11:20.332Z",
+      "userId": "usr-admin-1",
+      "userName": "MB1",
+      "action": "LOGIN_SUCCESS",
+      "category": "auth",
+      "details": "تسجيل دخول ناجح للمستخدم: أ. أبانوب تيتو رؤوف / مدير نظام الكنترول",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "log-1797405045122-145",
+      "timestamp": "2026-12-16T07:10:45.122Z",
+      "userId": "usr-admin-1",
+      "userName": "MB1",
+      "action": "LOGIN_SUCCESS",
+      "category": "auth",
+      "details": "تسجيل دخول ناجح للمستخدم: أ. أبانوب تيتو رؤوف / مدير نظام الكنترول",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "log-1797405018057-781",
+      "timestamp": "2026-12-16T07:10:18.057Z",
+      "userId": "usr-admin-1",
+      "userName": "MB1",
+      "action": "LOGIN_SUCCESS",
+      "category": "auth",
+      "details": "تسجيل دخول ناجح للمستخدم: أ. أبانوب تيتو رؤوف / مدير نظام الكنترول",
+      "ip": "127.0.0.1"
+    },
     {
       "id": "log-1794437876667-726",
       "timestamp": "2026-11-11T22:57:56.667Z",

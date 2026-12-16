@@ -92,6 +92,24 @@ function setLocal<T>(key: string, val: T): void {
   }
 }
 
+// Ensure any previously cached localStorage entries replace old admin name immediately
+if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+  try {
+    Object.values(STORAGE_KEYS).forEach((key) => {
+      const raw = localStorage.getItem(key);
+      if (raw && (raw.includes('شنودة') || raw.includes('شنوده'))) {
+        const updated = raw
+          .replace(/شنودة رأفت رمزي/g, 'أبانوب تيتو رؤوف')
+          .replace(/شنودة/g, 'أبانوب تيتو رؤوف')
+          .replace(/شنوده/g, 'أبانوب تيتو رؤوف');
+        localStorage.setItem(key, updated);
+      }
+    });
+  } catch {
+    // ignore storage access issues
+  }
+}
+
 export const clientFallback = {
   // Authentication
   login: async (credentials: { username: string; password: string }) => {

@@ -17,6 +17,8 @@ import {
   AuditLog,
   OutboxEmail,
   User,
+  UserRole,
+  UserPermissions,
   AccountRequest,
   SystemSettings,
   ExamType
@@ -38,7 +40,7 @@ export const DEFAULT_SUBJECTS: Subject[] = [
 export const DEFAULT_ADMIN: User = {
   id: 'usr-admin-1',
   username: 'MB1',
-  fullName: 'أ. شنودة رأفت رمزي / مدير نظام الكنترول',
+  fullName: 'أ. أبانوب تيتو رؤوف / مدير نظام الكنترول',
   email: 'mallawigovlanguageschool@gmail.com',
   role: 'admin',
   status: 'active',
@@ -158,6 +160,11 @@ export const clientFallback = {
     const user = getLocal<User | null>(STORAGE_KEYS.USER, null);
     if (!user) {
       throw new Error('غير مصرح بالدخول.');
+    }
+    if (user.id === 'usr-admin-1' || user.username === 'MB1') {
+      const syncedUser = { ...DEFAULT_ADMIN, ...user, fullName: DEFAULT_ADMIN.fullName };
+      setLocal(STORAGE_KEYS.USER, syncedUser);
+      return { user: syncedUser };
     }
     return { user };
   },
@@ -430,7 +437,7 @@ export const clientFallback = {
       date: data.date,
       status: (data.status as any) || 'present',
       notes: data.notes || '',
-      recordedBy: 'أ. شنودة رأفت رمزي',
+      recordedBy: getLocal<User | null>(STORAGE_KEYS.USER, null)?.fullName || 'أ. أبانوب تيتو رؤوف',
       method: 'manual',
       updatedAt: new Date().toISOString()
     };
@@ -518,7 +525,7 @@ export const clientFallback = {
         score,
         maxScore,
         percentage,
-        teacherName: 'أ. شنودة رأفت رمزي',
+        teacherName: getLocal<User | null>(STORAGE_KEYS.USER, null)?.fullName || 'أ. أبانوب تيتو رؤوف',
         recordedBy: 'كنترول المدرسة',
         updatedAt: new Date().toISOString()
       };
@@ -553,7 +560,7 @@ export const clientFallback = {
       titleAr: data.titleAr || 'تقييم أسبوعي',
       scoreOrGrade: data.scoreOrGrade || '10/10',
       notes: data.notes || '',
-      teacherName: data.teacherName || 'أ. شنودة رأفت رمزي',
+      teacherName: data.teacherName || getLocal<User | null>(STORAGE_KEYS.USER, null)?.fullName || 'أ. أبانوب تيتو رؤوف',
       date: data.date || new Date().toISOString().split('T')[0]
     };
     setDoc(doc(db, 'assessments', a.id), a).catch(() => {});
@@ -585,7 +592,7 @@ export const clientFallback = {
       description: data.description || '',
       assignedDate: data.assignedDate || new Date().toISOString().split('T')[0],
       dueDate: data.dueDate || '',
-      teacherName: data.teacherName || 'أ. شنودة رأفت رمزي',
+      teacherName: data.teacherName || getLocal<User | null>(STORAGE_KEYS.USER, null)?.fullName || 'أ. أبانوب تيتو رؤوف',
       submissions: []
     };
     setDoc(doc(db, 'homeworks', hw.id), hw).catch(() => {});
@@ -637,7 +644,7 @@ export const clientFallback = {
       title: data.title || '',
       details: data.details || '',
       actionTaken: data.actionTaken || '',
-      recordedBy: 'أ. شنودة رأفت رمزي',
+      recordedBy: getLocal<User | null>(STORAGE_KEYS.USER, null)?.fullName || 'أ. أبانوب تيتو رؤوف',
       date: data.date || new Date().toISOString().split('T')[0]
     };
     setDoc(doc(db, 'discipline', rec.id), rec).catch(() => {});
@@ -653,7 +660,7 @@ export const clientFallback = {
         id: 'log-1',
         timestamp: new Date().toISOString(),
         userId: 'usr-admin-1',
-        userName: 'أ. شنودة رأفت رمزي (مدير الكنترول)',
+        userName: 'أ. أبانوب تيتو رؤوف (مدير الكنترول)',
         action: 'INITIALIZE_SYSTEM',
         category: 'system',
         details: 'تم تهيئة نظام كنترول مدرسة ملوي الرسمية للغات وقاعدة البيانات بنجاح.'
@@ -677,7 +684,12 @@ export const clientFallback = {
 
   // Users & Admin
   getUsers: async () => {
-    return getLocal<User[]>(STORAGE_KEYS.USERS, [DEFAULT_ADMIN]);
+    const users = getLocal<User[]>(STORAGE_KEYS.USERS, [DEFAULT_ADMIN]);
+    return users.map((u) =>
+      u.id === 'usr-admin-1' || u.username === 'MB1'
+        ? { ...u, fullName: DEFAULT_ADMIN.fullName }
+        : u
+    );
   },
 
   updateUser: async (id: string, data: any) => {

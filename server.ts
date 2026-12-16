@@ -88,7 +88,7 @@ function getInitialDatabase() {
       id: 'log-1',
       timestamp: new Date().toISOString(),
       userId: 'usr-admin-1',
-      userName: 'أ. شنودة رأفت رمزي (مدير الكنترول)',
+      userName: 'أ. أبانوب تيتو رؤوف (مدير الكنترول)',
       action: 'INITIALIZE_SYSTEM',
       category: 'system',
       details: 'تم تهيئة نظام كنترول مدرسة ملوي الرسمية للغات وقاعدة البيانات بنجاح.'
@@ -112,7 +112,7 @@ function getInitialDatabase() {
       {
         id: 'usr-admin-1',
         username: 'MB1',
-        fullName: 'أ. شنودة رأفت رمزي / مدير نظام الكنترول',
+        fullName: 'أ. أبانوب تيتو رؤوف / مدير نظام الكنترول',
         email: 'mallawigovlanguageschool@gmail.com',
         role: 'admin',
         status: 'active',
